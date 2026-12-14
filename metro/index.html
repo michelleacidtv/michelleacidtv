@@ -103,22 +103,26 @@
             z-index: 100; /* CRITICAL: Places the video player above layer 10 images so you can click play! */
         }
 
-        .video-container iframe {
-            max-width: 95vw; /* Keeps video responsive on small screens */
-            border-radius: 8px; /* Optional slight rounding for aesthetics */
-            box-shadow: 0px 4px 20px rgba(0,0,0,0.15);
-        }
+.video-container video {
+         width: 560px;
+         max-width: 95vw;
+         height: auto;
+         aspect-ratio: 16 / 9;
+         border-radius: 8px;
+         box-shadow: 0px 4px 20px rgba(0,0,0,0.15);
+         background-color: #000;
+     }
 
-        @media (max-width: 768px) {
-            .video-container iframe {
-                width: 100%;          /* Let it fill the container on mobile */
-                max-width: 95vw;      /* Or bump it up slightly so it's easier to see on tiny screens */
-                height: auto;         
-                aspect-ratio: 16 / 9; /* Keeps the video shape perfect */
-                position: relative;
-                top: -160px;
-            }
-        }  
+     @media (max-width: 768px) {
+         .video-container video {
+             width: 100%;
+             max-width: 95vw;
+             height: auto;
+             aspect-ratio: 16 / 9;
+             position: relative;
+             top: -160px;
+         }
+     }  
         @media (max-width: 768px) {
             .scoob { 
                 width: 100%;    /* Takes up 90% of the screen width, preventing overflow */
