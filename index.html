@@ -40,14 +40,27 @@
             align-items: center;
         }
 
-        .bg-video {
-            width: 60%;
-            max-width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-            pointer-events: none;
-        }
+.bg-video {
+    width: 60%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .bg-video {
+        width: 164%;
+    }
+
+    .wf95-countdown {
+        top: 20%;
+    }
+
+    .wf95-text {
+        top: 80%;
+    }
+}
 
         .wf95-countdown,
         .wf95-text {
