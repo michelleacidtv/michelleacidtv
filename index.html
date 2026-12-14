@@ -1,271 +1,125 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-        <title>¯\_(ツ)_/¯</title>
-        <link rel="canonical" href="https://www.michelleacid.tv/" />
-        <link rel="icon" type="image/png" href="/faviconnew.png">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fffffffff</title>
+    <style>
+        @font-face {
+            font-family: 'wf95';
+            src: url('./wf95.woff2') format('woff2'),
+                 url('./W95F.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
 
-        <!-- Basic SEO / social share metadata -->
-        <meta name="description" content="michelleacid.tv" />
-        <meta name="theme-color" content="#e2ff40" />
-        <meta property="og:title" content="michelleacid.tv" />
-        <meta property="og:description" content="michelleacid.tv" />
-        <meta property="og:image" content="https://www.michelleacid.tv/dpBIG2.png" />
-        <meta property="og:url" content="https://www.michelleacid.tv/" />
-        <meta name="twitter:card" content="summary_large_image" />
- 
-        <!-- Preload above-the-fold assets so they're discovered before CSSOM finishes building -->
-        <link rel="preload" as="image" href="indexbg.png" />
-        <link rel="preload" as="image" href="loadingbg.png" />
-        <link rel="preload" as="font" href="Xolonium.woff2" type="font/woff2" crossorigin="anonymous" />
- 
-        
-        <style>
-        
-            @font-face {
-                font-family: 'Xolonium';
-                src: url('Xolonium.woff2') format('woff2'),
-                     url('Xolonium.woff') format('woff'),
-                     url('Xolonium-Regular.ttf') format('truetype');
-                font-weight: normal;
-                font-style: normal;
-                font-display: swap; /* avoid invisible text while the font loads */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #ffffff;
+            background-image: url('/background.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'wf95', 'VT323', 'MS Sans Serif', monospace;
+        }
+
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bg-video {
+            width: 60%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .wf95-countdown,
+        .wf95-text {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            margin: 0;
+            padding: 8px 14px;
+            color: #000000;
+            font-family: 'wf95', 'VT323', 'MS Sans Serif', monospace;
+            font-size: 16px;
+            text-align: center;
+            white-space: nowrap;
+            pointer-events: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
+        }
+
+        /* Positioned above the centered video */
+        .wf95-countdown {
+            top: 25%;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Positioned below the centered video */
+        .wf95-text {
+            top: 75%;
+        }
+    </style>
+</head>
+<body>
+    <div class="stage">
+        <p class="wf95-countdown" id="countdown">00d 00h 00m 00s</p>
+
+        <video
+            class="bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto">
+            <source src="eyesfr.webm" type="video/webm">
+        </video>
+
+        <p class="wf95-text">...to infinity and beyond</p>
+    </div>
+
+    <script>
+        // Set your target launch date/time here (YYYY-MM-DDTHH:MM:SS)
+        const targetDate = new Date('2027-01-04T00:00:00').getTime();
+        const countdownEl = document.getElementById('countdown');
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                countdownEl.textContent = '00d 00h 00m 00s';
+                return;
             }
 
-            html, body {
-                background-image: url('/indexbgacid.webp');
-                background-color: #e2ff40;
-                color: #e31982;
-                font-family: "Xolonium", sans-serif;
-                margin: 0;
-                padding: 0;
-                width: 100vw;
-                height: 100vh;
-                height: 100dvh; /* Dynamic viewport height safely fixes mobile browser search bar bugs */
-                overflow: hidden; /* Absolute scroll lockout */
-                background-size: cover;
-                background-position: center;
-                cursor: default;
-            }
+            const days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+            const mins = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+            const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
 
-            .main-container {
-                width: 100%;
-                height: 100%;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                position: relative;
-                box-sizing: border-box;
-                padding: 20px;
-            }
+            countdownEl.textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
+        }
 
-            #loadingScreen {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100vw;
-                height: 100%;
-                background-color: #fff6eb; 
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                z-index: 10000;
-                opacity: 1;
-                visibility: visible;
-                transition: opacity 1s ease-out; /* ◄ QUICKER: Dropped from 4s to 1s for a snappier fade */
-            }
-
-            /* Adjusts the Lottie container to comfortably fill the viewport or scale cleanly */
-            #lottieLoader {
-                width: 100%;
-                height: 100%;
-                max-width: 250px; /* Limits size on ultra-wide desktop monitors so it doesn't get massive */
-                max-height: 250px;
-                margin: 0 auto;
-            }
-
-            #loadingScreen.fade-out {
-                opacity: 0;
-            }
- 
-            #dpbig {
-                width: 100%;
-                max-width: 440px; 
-                max-height: 45vh; /* Prevents image from hogging space on cramped mobile viewports */
-                object-fit: contain;
-                z-index: 10;
-                transform: rotate(0deg) scale(1);
-                transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease;
-                cursor: pointer;
-                -webkit-tap-highlight-color: transparent;
-                margin-bottom: 0px; /* Comfortable layout gap between image and nav list */
-            }
-            
-            #dpbig:hover {
-        transform: rotate(180deg); 
-        filter: hue-rotate(90deg) contrast(1.5);
-}
-            #dpbig:active {
-        transform: scale(0.92) rotate(-15deg);
-        filter: grayscale(1) contrast(5) brightness(0.8); 
-        transition: transform 0.05s ease;
-}
-            
-                        
-            /* UPDATED PINK TEXT-ONLY MENU STYLING */
-            nav {
-                z-index: 100;
-                width: 100%;
-                max-width: 1200px;
-                position: relative; /* ◄ Required to enable relative coordinate adjustments */
-                top: 40px;          /* ◄ INCREASE this number to push the menu DOWN on desktop */
-                                    /* DECREASE this number (e.g. 0px) to pull it UP */
-            }
-
-            nav ul {
-                list-style-type: none; /* No bullets */
-                padding: 0;
-                margin: 0;
-                display: flex; /* Forces the list items into a row */
-                flex-direction: row; /* Double-ensures they stay side-by-side */
-                justify-content: center; /* Centers the whole row */
-                gap: 26px; /* Adds space between your long sentences so they don't smash together */
-            }
-
-            nav li a {
-                display: block;
-                color: #e31982; /* Fallback baseline color */
-                font-family: "Xolonium", sans-serif;
-                font-size: 18px; 
-                text-decoration: none; 
-                font-weight: bold;
-                white-space: nowrap; /* CRITICAL: This forces each sentence to stay on ONE single line */
-                transition: transform 0.2s ease, opacity 0.2s ease;
-            }
-
-            /* UNIQUE COLORS FOR EACH MENU ITEM */
-            nav ul li:nth-child(1) a { color: #22252a; } 
-            nav ul li:nth-child(2) a { color: #00ce01; } 
-            nav ul li:nth-child(3) a { color: #ff4500; } 
-            nav ul li:nth-child(4) a { color: #0291fc; } 
-            nav ul li:nth-child(5) a { color: #ff5094; }
-
-            nav li a:hover {
-                opacity: 1; /* Makes it slightly transparent on hover */
-                transform: scale(0.8); /* Slight pop/grow animation when hovered */
-            }   
-            
-            @media screen and (max-width: 768px) {
-                #dpbig {
-                    max-width: 242px; 
-                    margin-bottom: 92px;
-                    flex-shrink: 0; 
-                }
-                
-                nav {
-                    position: relative; 
-                    top: -8px;          /* ◄ Keeps mobile overrides separate from desktop layout shifts */
-                }
-
-                nav ul {
-                    display: flex;
-                    flex-direction: column; 
-                    align-items: center;
-                    gap: 31px;              
-                }
-
-                nav li a {
-                    font-size: 16px; 
-                    white-space: normal; 
-                    text-align: center;
-                }
-            }
-
-            /* LANDSCAPE MOBILE SAFEGUARDS */
-            @media screen and (max-height: 450px) {
-                #dpbig {
-                    max-width: 130px; 
-                    margin-bottom: 5px;
-                }
-                nav {
-                    top: 5px;
-                }
-                nav ul {
-                    flex-direction: row; 
-                    gap: 12px;
-                }
-                nav li a {
-                    font-size: 11px;
-                }
-            }
-
-        </style>
-    </head> 
-        
-    <body>
-        <div class="bg-layer"></div>
-        
-        <div id="loadingScreen">
-            <div id="lottieLoader"></div>
-        </div>
-
-        <div class="main-container">
-        <img id="dpbig" src="dpBIG2.png" alt="dpbig" class="dpbig" />
-
-        <nav>
-            <ul>
-                <li><a href="/metro/"> ⓜⓔⓣⓡⓞ </a></li>
-                <li><a href="/acidfuture/">ʕ̡̢̡ʘ̅͟͜͡ʘ̲̅ʔ̢̡̢ ᵃᶜⁱᵈ ᶠᵘᵗᵘʳᵉ</a></li>
-                <li><a href="/DVD/">𐦂 DVD </a></li>
-                <li><a href="/iamhere/">ї аѫ нёяё</a></li>
-                <li><a href="/FAQ/">F͎A͎Q͎ ✉︎</a></li>
-            </ul>
-        </nav>
-            
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.1/lottie.min.js"></script>
-
-<script>
-
-    if (window.location.pathname.endsWith('/index.html')) {
-        window.location.replace(window.location.href.replace('/index.html', '/'));
-    }
-    
-    // 1. Store your 3 different JSON file paths in a list
-    const loadingAnimations = [
-        'guysloading.json',
-        'hamload.json',
-        'yellowloading.json',
-        'frogloading.json'
-    ];
-
-    // 2. Pick a random animation file from the list
-    const randomChoice = Math.floor(Math.random() * loadingAnimations.length);
-    const chosenAnimationPath = loadingAnimations[randomChoice];
-
-    // 3. Initialize the Lottie animation loop using the random selection
-    var animation = lottie.loadAnimation({
-        container: document.getElementById('lottieLoader'), 
-        renderer: 'svg',                                    
-        loop: true,                                         
-        autoplay: true,                                     
-        path: chosenAnimationPath
-    });
-    
-    // Fading out the loader
-    const loadingScreen = document.getElementById("loadingScreen");
-
-    setTimeout(() => {
-        loadingScreen.classList.add("fade-out");
-
-        // Remove the loading screen from the DOM after transition ends
-        setTimeout(() => {
-            loadingScreen.remove(); 
-        }, 500); 
-    }, 2300); 
-                
-</script>
-    </body>
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
 </html>
